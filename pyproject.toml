@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dwmri-disimpy-project"
+version = "0.1.0"
+description = "Diffusion-Weighted MRI Simulation Using Disimpy: Monte Carlo Modelling of Restricted Diffusion in Tissue Microstructures"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "disimpy>=0.3.0",
+    "numpy>=1.24.3",
+    "scipy>=1.10.1",
+    "numba>=0.57.0",
+    "matplotlib>=3.7.1",
+    "pandas>=2.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
