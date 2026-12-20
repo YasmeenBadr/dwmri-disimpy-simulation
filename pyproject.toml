@@ -9,8 +9,8 @@ description = "Diffusion-Weighted MRI Simulation Using Disimpy: Monte Carlo Mode
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-    "disimpy>=0.3.0",
-    "numpy>=1.24.3",
+    "disimpy==0.3.0",
+    "numpy>=1.24.3,<2.4",
     "scipy>=1.10.1",
     "numba>=0.57.0",
     "matplotlib>=3.7.1",

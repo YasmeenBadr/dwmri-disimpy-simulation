@@ -1,5 +1,5 @@
-disimpy>=0.3.0
-numpy>=1.24.3
+disimpy==0.3.0
+numpy>=1.24.3,<2.4
 scipy>=1.10.1
 numba>=0.57.0
 matplotlib>=3.7.1

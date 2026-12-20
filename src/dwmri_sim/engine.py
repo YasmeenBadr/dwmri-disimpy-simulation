@@ -422,6 +422,12 @@ def _cpu_traj_cylinder(
 # Public Simulation API
 # ---------------------------------------------------------------------------
 
+def _fill_circle_np(n_walkers, radius, seed):
+    rng = np.random.default_rng(int(seed))
+    r = radius * np.sqrt(rng.random(n_walkers))   # توزيع منتظم جوه الدايرة
+    th = 2 * np.pi * rng.random(n_walkers)
+    return np.column_stack((r * np.cos(th), r * np.sin(th)))
+
 def run_simulation(
     n_walkers: int,
     diffusivity: float,
@@ -468,9 +474,8 @@ def run_simulation(
     elif substrate.type == "cylinder":
         R = disimpy_utils.vec2vec_rotmat(substrate.orientation, np.array([1.0, 0.0, 0.0]))
         R_inv = np.linalg.inv(R)
-        np.random.seed(int(seed))
         positions = np.zeros((int(n_walkers), 3), dtype=np.float64)
-        positions[:, 1:3] = _cpu_fill_circle(int(n_walkers), float(substrate.radius))
+        positions[:, 1:3] = _fill_circle_np(int(n_walkers), float(substrate.radius), seed)
         positions = np.matmul(R_inv, positions.T).T
         raw_signals, n_exc = _cpu_sim_cylinder(
             np.ascontiguousarray(positions, dtype=np.float64),
@@ -548,9 +553,8 @@ def run_simulation_with_trajectories(
     elif substrate.type == "cylinder":
         R = disimpy_utils.vec2vec_rotmat(substrate.orientation, np.array([1.0, 0.0, 0.0]))
         R_inv = np.linalg.inv(R)
-        np.random.seed(int(seed))
         positions = np.zeros((int(n_walkers), 3), dtype=np.float64)
-        positions[:, 1:3] = _cpu_fill_circle(int(n_walkers), float(substrate.radius))
+        positions[:, 1:3] = _fill_circle_np(int(n_walkers), float(substrate.radius), seed)
         positions = np.matmul(R_inv, positions.T).T
         trajectories = _cpu_traj_cylinder(
             np.ascontiguousarray(positions, dtype=np.float64),
